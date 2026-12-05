@@ -1,0 +1,239 @@
+/* Feel Your City · game home page */
+:root{--bg:#07080d;--bg2:#0e1020;--ink:#f4f1ea;--dim:#a9a7b8;--sun:#ff9a3c;--pink:#ff4d8d;--gold:#ffd23f;--cyan:#38e1ff;--green:#3ddc84;
+  --grad:linear-gradient(100deg,#ffd23f 0%,#ff9a3c 35%,#ff4d8d 75%,#b84dff 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Baloo 2",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.g{font-family:"Russo One","Baloo 2",sans-serif;letter-spacing:.5px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- intro (ignition) ---------- */
+#intro{position:fixed;inset:0;z-index:999;background:#05060a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .key{font:700 13px "Russo One";letter-spacing:6px;color:var(--dim)}
+#intro .gauge{width:170px;height:95px;position:relative;overflow:hidden}
+#intro .gauge:before{content:"";position:absolute;inset:0 0 -85px 0;border-radius:50%;border:10px solid #1b1d2b;border-top-color:var(--sun);border-left-color:var(--gold);border-right-color:var(--pink)}
+#intro .needle{position:absolute;left:50%;bottom:0;width:4px;height:78px;margin-left:-2px;background:#fff;border-radius:4px;transform-origin:50% 100%;transform:rotate(-90deg);animation:rev 1.1s cubic-bezier(.3,1.6,.5,1) .15s forwards;box-shadow:0 0 12px #fff}
+@keyframes rev{0%{transform:rotate(-90deg)}60%{transform:rotate(80deg)}100%{transform:rotate(35deg)}}
+#intro .logo{font:400 30px "Russo One";letter-spacing:2px}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s}
+.top.solid{background:rgba(7,8,13,.78);backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 19px "Russo One"}
+.brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 18px #ff9a3c66}
+.top nav{display:flex;gap:4px}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:10px;opacity:.85}
+.top nav a:hover{background:#ffffff14;opacity:1}
+@media(max-width:760px){.top nav a.opt{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2}
+.slides div{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;animation:kb 14s ease-in-out infinite alternate}
+.slides div.on{opacity:1}
+@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-2%,-1.5%)}}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse at 50% 120%,rgba(255,77,141,.35),transparent 55%),
+  linear-gradient(180deg,rgba(7,8,13,.55) 0%,rgba(7,8,13,.15) 35%,rgba(7,8,13,.6) 72%,var(--bg) 100%)}
+.scan{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.hero .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px "Russo One";letter-spacing:3px;color:#fff;background:#ffffff1a;border:1px solid #ffffff2e;padding:6px 14px;border-radius:30px;backdrop-filter:blur(6px)}
+.live{width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 #ff3b3b;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff3b3baa}100%{box-shadow:0 0 0 12px #ff3b3b00}}
+.title{margin:18px 0 6px;font:400 clamp(46px,10vw,124px)/.92 "Russo One";text-transform:uppercase;transform:skewX(-8deg);filter:drop-shadow(0 6px 30px rgba(255,120,60,.45))}
+.title span{display:block}
+.title .l2{font-size:.62em;letter-spacing:.06em}
+.tagline{height:44px;margin:14px 0 6px;font:700 clamp(20px,3.2vw,30px) "Baloo 2";position:relative;width:100%;max-width:720px}
+.tagline span{position:absolute;left:0;right:0;opacity:0;transform:translateY(16px);transition:.6s}
+.tagline span.on{opacity:1;transform:none}
+.sub{max-width:640px;color:#e9e4f0;opacity:.9;margin:6px auto 26px;font-size:clamp(15px,2vw,18px)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font:700 17px "Baloo 2";text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:var(--grad);color:#1a0d12;box-shadow:0 10px 40px -8px #ff6a5a;position:relative;overflow:hidden}
+.btn.main:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff3a;backdrop-filter:blur(6px)}
+.btn small{display:block;font-size:11px;font-weight:600;opacity:.75;line-height:1}
+.btn .two{text-align:left;line-height:1.1}
+
+/* HUD on the hero */
+.hud{position:absolute;pointer-events:none;font-family:"Russo One";text-shadow:0 2px 8px #000}
+.hud.speedo{right:4%;bottom:9%;width:178px;height:178px;border-radius:50%;background:radial-gradient(circle,#0b0d16cc 58%,transparent 59%),conic-gradient(from 225deg,var(--gold),var(--sun),var(--pink) 75%,transparent 75%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.speedo b{font-size:44px;line-height:1}
+.speedo i{font-style:normal;font-size:11px;letter-spacing:2px;color:var(--dim)}
+.speedo em{font-style:normal;font-size:12px;color:var(--gold);margin-top:6px;letter-spacing:1px}
+.hud.wanted{left:4%;top:92px;font-size:13px;letter-spacing:2px;background:#0b0d16aa;padding:8px 12px;border-radius:12px;border:1px solid #ffffff1f}
+.wanted .stars{font-size:20px;letter-spacing:3px;color:#555}
+.wanted .stars .lit{color:var(--gold);text-shadow:0 0 10px var(--gold)}
+.hud.radio{left:4%;bottom:9%;display:flex;align-items:center;gap:10px;background:#0b0d16b8;border:1px solid #ffffff1f;border-radius:14px;padding:10px 14px;font-size:13px;letter-spacing:1px;max-width:min(380px,60vw)}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:3px;background:var(--green);border-radius:2px;animation:eq 1s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.radio .ticker{overflow:hidden;white-space:nowrap;font-family:"Baloo 2";font-weight:600;font-size:14px;letter-spacing:0;width:240px}
+.radio .ticker span{display:inline-block;padding-left:100%;animation:tick 16s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:2px solid #ffffff80;border-radius:14px}
+.scrollhint:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sh 1.6s infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:760px){.hud.speedo{width:120px;height:120px;right:3%;bottom:11%}.speedo b{font-size:30px}.hud.radio{display:none}.hud.wanted{top:78px}.scrollhint{display:none}}
+
+/* ---------- stats strip ---------- */
+.stats{position:relative;margin-top:-1px;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;background:linear-gradient(90deg,#0e1020,#151026,#0e1020)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding-top:26px;padding-bottom:26px;text-align:center}
+.stat b{display:block;font:400 clamp(28px,4vw,44px) "Russo One"}
+.stat span{color:var(--dim);font-size:14px;font-weight:600}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}}
+
+/* ---------- sections ---------- */
+section{padding:96px 0;position:relative}
+.kicker{font:700 13px "Russo One";letter-spacing:4px;color:var(--sun);text-transform:uppercase}
+h2{font:400 clamp(32px,5vw,54px)/1.05 "Russo One";margin:10px 0 14px;text-transform:uppercase}
+.lead{color:var(--dim);max-width:680px;font-size:18px;margin:0 0 40px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- garage (choose your ride) ---------- */
+.garage{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center}
+.garage .screen{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#111;box-shadow:0 30px 80px -30px #ff4d8d88,0 0 0 1px #ffffff1a}
+.garage .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.2s}
+.garage .screen img.on{opacity:1;transform:scale(1)}
+.garage .screen .tag{position:absolute;left:16px;top:14px;font:400 13px "Russo One";letter-spacing:2px;background:#000a;padding:6px 10px;border-radius:8px}
+.rides{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.rides button{font:700 15px "Baloo 2";color:#fff;background:#ffffff10;border:1px solid #ffffff22;padding:9px 14px;border-radius:12px;cursor:pointer;transition:.2s}
+.rides button:hover{background:#ffffff1e}
+.rides button.on{background:var(--grad);color:#1a0d12;border-color:transparent;box-shadow:0 8px 24px -8px #ff6a5a}
+.ride h3{font:400 30px "Russo One";margin:0 0 6px;text-transform:uppercase}
+.ride p{color:var(--dim);margin:0 0 18px;min-height:78px}
+.bar{margin:10px 0}
+.bar label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.bar .t{height:10px;border-radius:6px;background:#ffffff12;overflow:hidden;margin-top:5px}
+.bar .f{height:100%;width:0;background:var(--grad);border-radius:6px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:900px){.garage{grid-template-columns:1fr}}
+
+/* ---------- radio ---------- */
+.radio-sec{background:radial-gradient(ellipse at 20% 0%,#2a1236 0%,transparent 60%),radial-gradient(ellipse at 90% 100%,#3a1a10 0%,transparent 60%)}
+.fm{display:grid;grid-template-columns:360px 1fr;gap:34px;align-items:start}
+.set{background:linear-gradient(160deg,#2b2018,#14100c);border-radius:26px;padding:22px;border:1px solid #ffffff1f;box-shadow:inset 0 2px 0 #ffffff1a,0 30px 60px -20px #000}
+.set .dial{background:#0d0b08;border-radius:14px;padding:16px;border:1px solid #ffffff14;position:relative;overflow:hidden}
+.set .freq{font:400 46px "Russo One";color:#ffb347;text-shadow:0 0 18px #ff9a3c99;line-height:1}
+.set .freq small{font-size:16px;margin-left:6px}
+.set .name{font-weight:700;letter-spacing:2px;color:#ffd8a8;font-size:13px;text-transform:uppercase}
+.set .scale{margin-top:14px;height:26px;background:repeating-linear-gradient(90deg,#ffffff33 0 1px,transparent 1px 12px);position:relative;border-radius:4px}
+.set .scale:after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--p,38%);width:3px;background:#ff4d4d;box-shadow:0 0 10px #ff4d4d;transition:left .6s}
+.set .spk{margin-top:18px;height:120px;border-radius:14px;background:radial-gradient(circle,#2a221a 1.6px,transparent 2px) 0 0/10px 10px,#18130e;display:flex;align-items:center;justify-content:center}
+.set .bigeq{display:flex;gap:5px;align-items:flex-end;height:60px}
+.set .bigeq i{width:7px;height:6px;border-radius:3px;background:linear-gradient(#ffd23f,#ff4d8d);transition:height .12s}
+.set .who{margin-top:14px;text-align:center;font-weight:700;color:#ffd8a8}
+.clips{display:grid;gap:12px}
+.clip{display:flex;gap:14px;align-items:center;background:#ffffff0b;border:1px solid #ffffff17;border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.2s;width:100%}
+.clip:hover{background:#ffffff14;transform:translateX(4px)}
+.clip.on{border-color:var(--sun);background:#ff9a3c18}
+.clip .pl{flex:0 0 46px;height:46px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#1a0d12;font-size:18px}
+.clip .tx{display:block;font-weight:700;font-size:16px;line-height:1.35}
+.clip .en{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+.clip .lg{flex:0 0 auto;margin-left:auto;font:700 11px "Russo One";letter-spacing:1px;color:var(--gold);border:1px solid #ffd23f55;border-radius:8px;padding:3px 7px}
+@media(max-width:900px){.fm{grid-template-columns:1fr}}
+
+/* ---------- city tickets ---------- */
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ticket{position:relative;border-radius:18px;background:linear-gradient(135deg,#1b1830,#111322);border:1px solid #ffffff1a;padding:20px 20px 18px;overflow:hidden;transition:transform .35s,box-shadow .35s;transform-style:preserve-3d}
+.ticket:hover{box-shadow:0 24px 50px -20px var(--c,#ff9a3c)}
+.ticket:before{content:"";position:absolute;right:86px;top:-10px;bottom:-10px;border-left:2px dashed #ffffff22}
+.ticket .code{font:400 42px "Russo One";line-height:1;color:var(--c,#ff9a3c);text-shadow:0 0 24px var(--c,#ff9a3c)}
+.ticket .nm{font:700 20px "Baloo 2";margin-top:6px}
+.ticket .sc{font-size:18px;opacity:.85}
+.ticket .meta{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.ticket .meta b{display:block;color:#fff;font-size:14px;letter-spacing:0;text-transform:none}
+.ticket .stub{position:absolute;right:0;top:0;bottom:0;width:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:400 11px "Russo One";letter-spacing:1px;color:var(--dim)}
+.ticket .stub .pl{font-size:26px}
+.ticket .barcode{width:52px;height:22px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px);opacity:.6}
+.ticket.soon{filter:saturate(.3)}
+.ticket.soon:after{content:"COMING SOON";position:absolute;right:20px;top:46%;transform:rotate(-14deg);font:400 16px "Russo One";letter-spacing:2px;color:#ff4d4d;border:3px solid #ff4d4d;padding:4px 10px;border-radius:8px;opacity:.85}
+
+/* ---------- moments (filmstrip) ---------- */
+.film{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 18px;margin:0 -22px;scrollbar-width:thin}
+.film figure{flex:0 0 min(78vw,560px);margin:0;scroll-snap-align:center;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#111}
+.film img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s}
+.film figure:hover img{transform:scale(1.05)}
+.film figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,#000c);font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:200;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-height:90vh;border-radius:12px;box-shadow:0 30px 80px #000}
+
+/* ---------- features ---------- */
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.feat{background:#ffffff08;border:1px solid #ffffff14;border-radius:18px;padding:22px;transition:transform .3s,background .3s}
+.feat:hover{background:#ffffff10;transform:translateY(-6px)}
+.feat .ic{font-size:34px;filter:drop-shadow(0 6px 14px #ff9a3c55)}
+.feat h3{font:400 19px "Russo One";margin:10px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.feat p{margin:0;color:var(--dim);font-size:15.5px}
+
+/* ---------- fair play ---------- */
+.fair{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.fair ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fair li{display:flex;gap:12px;align-items:flex-start;background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:12px 14px}
+.fair li b{display:block}
+.fair li span{color:var(--dim);font-size:15px}
+.fair .ok{flex:0 0 28px;height:28px;border-radius:50%;background:#3ddc8426;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800}
+@media(max-width:900px){.fair{grid-template-columns:1fr}}
+
+/* ---------- final CTA ---------- */
+.final{text-align:center;overflow:hidden}
+.final:before{content:"";position:absolute;inset:0;background:url(img/heli2.jpg) center/cover;opacity:.18;filter:saturate(1.3)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(36px,7vw,80px)}
+.road{height:10px;margin:40px auto 0;max-width:600px;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 80px);opacity:.25;animation:road .6s linear infinite}
+@keyframes road{to{background-position:-80px 0}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid #ffffff14;padding:36px 0 46px;color:var(--dim);font-size:14px}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:12px}
+footer .links a{color:#fff;text-decoration:none;font-weight:600}
+footer .links a:hover{color:var(--sun)}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- city marquee (hero bottom) ---------- */
+.marquee{position:absolute;left:0;right:0;bottom:0;z-index:2;overflow:hidden;background:linear-gradient(90deg,#ff9a3ce6,#ff4d8de6);color:#1a0d12;transform:skewY(-1.5deg);transform-origin:left;box-shadow:0 -10px 40px -10px #ff4d8d}
+.marquee .row{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee span{font:400 clamp(18px,2.6vw,28px) "Russo One";padding:10px 22px;white-space:nowrap;text-transform:uppercase}
+.marquee span i{font-style:normal;font-family:"Baloo 2";font-weight:800;opacity:.75;margin-left:8px;text-transform:none}
+.marquee b{padding:10px 4px;font-size:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero .center{padding-bottom:70px}
+.hud.speedo{bottom:calc(9% + 50px)}
+.hud.radio{bottom:calc(9% + 50px)}
+
+/* ---------- radio: city tabs ---------- */
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ctabs button{font:700 15px "Baloo 2";color:#fff;background:#ffffff10;border:1px solid #ffffff22;padding:8px 14px;border-radius:30px;cursor:pointer}
+.ctabs button small{opacity:.7;margin-left:6px;font-weight:600}
+.ctabs button.on{background:#fff;color:#1a0d12}
+.clip .who{display:inline-block;font:700 11px "Russo One";letter-spacing:1px;color:var(--cyan);margin-bottom:2px;text-transform:uppercase}
+.ticket .hear{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff2a;color:#fff;border-radius:30px;padding:6px 14px 6px 6px;font:700 14px "Baloo 2";cursor:pointer;position:relative;z-index:2}
+.ticket .hear .pl{width:28px;height:28px;border-radius:50%;background:var(--c,#ff9a3c);color:#111;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ticket .hear.on{background:var(--c,#ff9a3c);color:#111}
+.ticket .hear.on .pl{background:#111;color:var(--c,#ff9a3c)}
+.ticket .line{margin-top:10px;font-size:14px;color:#e6e0f0;min-height:42px;font-style:italic;opacity:.9}
+.sndtip{position:fixed;right:16px;bottom:16px;z-index:60;background:#111a;border:1px solid #fff3;color:#fff;border-radius:30px;padding:9px 14px;font:700 14px "Baloo 2";cursor:pointer;backdrop-filter:blur(8px)}
+.ticket{padding-right:104px}
+.ticket .meta{flex-wrap:wrap;gap:8px 16px}
+.ticket .line:empty{display:none}
+@media(max-width:1000px){.hud.speedo{width:130px;height:130px}.speedo b{font-size:32px}}
+.tagline span{transform:translateY(8px)}
+@media(max-width:760px){
+  .hud.wanted{display:none}
+  .hud.speedo{width:92px;height:92px;top:76px;right:12px;bottom:auto}
+  .speedo b{font-size:24px}.speedo i{font-size:9px}.speedo em{font-size:9px;margin-top:2px}
+  .eyebrow{font-size:10px;letter-spacing:1.5px;padding:5px 10px;margin-top:40px}
+  .hero .center{padding-bottom:90px}
+  .tagline{height:64px}
+}
+@media(max-width:760px){.eyebrow{margin-top:86px}.hud.speedo{width:84px;height:84px}}

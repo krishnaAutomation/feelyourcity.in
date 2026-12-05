@@ -4,83 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feel Your City · drive, ride and fly through real Indian cities</title>
-<meta name="description" content="Feel Your City is an open-world game set on the real streets of Kanpur, Indore, Jabalpur, Prayagraj, Bhopal and Bengaluru. Drive cars and trucks, ride horses and elephants, fly helicopters and an A380 – with voices in your city's own language.">
-<meta property="og:title" content="Feel Your City">
-<meta property="og:description" content="Drive, ride and fly through real Indian cities, with voices in your city's own language.">
+<meta name="description" content="Feel Your City is an open-world game on the real streets of Bengaluru, Kanpur, Indore, Jabalpur, Prayagraj and Bhopal. Drive a supercar, ride a horse, fly a helicopter or an A380, while the radio, the people and the police talk to you in your city's own dialect.">
+<meta name="theme-color" content="#07080d">
+<meta property="og:title" content="Feel Your City · the game">
+<meta property="og:description" content="Drive, ride and fly through real Indian cities, with voices in your city's own dialect.">
 <meta property="og:image" content="https://feelyourcity.in/img/heli.jpg">
 <meta property="og:url" content="https://feelyourcity.in/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
+
+<div id="intro" aria-hidden="true"><div class="key">START ENGINE</div><div class="gauge"><div class="needle"></div></div><div class="logo grad">FEEL YOUR CITY</div></div>
+
+<header class="top" id="top"><div class="wrap">
   <a class="brand" href="./"><img src="img/icon.png" alt="">Feel Your City</a>
-  <nav><a href="#features" class="hide-sm">Features</a><a href="#cities" class="hide-sm">Cities</a><a href="#screens">Screenshots</a><a href="support.html">Support</a></nav>
+  <nav><a href="#cities">Cities</a><a href="#radio" class="opt">Radio</a><a href="#garage" class="opt">Rides</a><a href="#moments" class="opt">Screens</a><a href="how-to-play.html" class="opt">How to play</a><a href="about.html">About</a></nav>
 </div></header>
 
-<div class="hero" style="background-image:url(img/heli.jpg)"><div class="wrap">
-  <h1>Feel Your City</h1>
-  <p class="tag">Drive, ride and fly through real Indian cities.</p>
-  <p class="sub">The real streets of your city, built from open map data. Take a sports car through the traffic, ride a horse down the market road, fly a helicopter over the rooftops or take an A380 off the runway – while the people, the radio and the city talk to you in your own language.</p>
-  <div class="btns">
-    <span class="btn soon">▶ Google Play · coming soon</span>
-    <a class="btn ghost" href="#features">See what you can do</a>
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="slides" id="slides">
+    <div class="on" style="background-image:url(img/heli.jpg)"></div>
+    <div style="background-image:url(img/car2.jpg)"></div>
+    <div style="background-image:url(img/plane2.jpg)"></div>
+    <div style="background-image:url(img/horse.jpg)"></div>
+    <div style="background-image:url(img/heli2.jpg)"></div>
   </div>
+  <div class="scan"></div>
+
+  <div class="hud wanted"><div>WANTED</div><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+
+  <div class="center">
+    <div class="eyebrow"><span class="live"></span>OPEN WORLD · REAL INDIAN CITIES</div>
+    <h1 class="title"><span class="grad">Feel Your</span><span class="grad l2">City</span></h1>
+    <div class="tagline" id="tagline">
+      <span class="on">Your city. Your ride. Your rules.</span>
+      <span>अपना शहर, अपनी सवारी।</span>
+      <span>ನಮ್ಮ ಊರು, ನಮ್ಮ ಸವಾರಿ.</span>
+      <span>Kanpur · Indore · Bhopal · Jabalpur · Prayagraj · Bengaluru</span>
+    </div>
+    <p class="sub">The real streets of your city, built from open map data. Race a supercar through the traffic, ride a horse down the market road, take a helicopter over the rooftops or an A380 off the runway, and hear the whole city talk back in its own dialect.</p>
+    <div class="ctas">
+      <a class="btn main" href="#cities"><span style="font-size:22px">▶</span><span class="two"><small>COMING SOON ON</small>Google Play</span></a>
+      <button class="btn ghost" id="heroListen">🎧 Hear the city talk</button>
+    </div>
+  </div>
+
+  <div class="hud radio"><div class="eq"><i></i><i></i><i></i><i></i></div><div><div style="color:var(--gold)">📻 RADIO ROCKY · LIVE</div><div class="ticker"><span id="ticker"></span></div></div></div>
+  <div class="hud speedo"><b id="kmh">0</b><i>KM/H</i><em id="veh">SUPERCAR</em></div>
+
+  <div class="marquee" aria-label="Cities in the game"><div class="row" id="mq"></div></div>
+</div>
+
+<!-- ================= STATS ================= -->
+<div class="stats"><div class="wrap">
+  <div class="stat"><b class="grad" data-n="6">0</b><span>real cities</span></div>
+  <div class="stat"><b class="grad" data-n="7">0</b><span>dialects &amp; languages</span></div>
+  <div class="stat"><b class="grad" data-n="13000" data-plus="1">0</b><span>spoken voice clips</span></div>
+  <div class="stat"><b class="grad" data-n="1100">0</b><span>km/h in the A380</span></div>
+  <div class="stat"><b class="grad" data-txt="∞">∞</b><span>ways to cause trouble</span></div>
 </div></div>
 
-<section id="features"><div class="wrap">
-  <h2>What you can do</h2>
-  <p class="lead">An open world with no fixed path. Pick a city and you start somewhere new every time.</p>
-  <div class="grid">
-    <div class="card"><div class="ic">🏙️</div><h3>Real streets</h3><p>Every city is built from OpenStreetMap: main roads, lanes, flyovers, underpasses, junctions and landmarks where they really are.</p></div>
-    <div class="card"><div class="ic">🚗</div><h3>Drive anything</h3><p>Start in a supercar, take your truck for deliveries, or borrow whatever is on the road: cars, autos, bikes, buses.</p></div>
-    <div class="card"><div class="ic">🐎</div><h3>Ride animals</h3><p>Cows, buffaloes, horses and even an elephant – each one moves, tires and complains like the real thing.</p></div>
-    <div class="card"><div class="ic">🚁</div><h3>Helicopters</h3><p>Helipads near the big places of every city. Fly over the rooftops, land on a building, or jump out with a parachute.</p></div>
-    <div class="card"><div class="ic">✈️</div><h3>Fly an A380</h3><p>Every city has a runway. Take off at 330 km/h, cruise at 1100 km/h, and land with Rocky guiding you down on the radio.</p></div>
-    <div class="card"><div class="ic">🗣️</div><h3>Your city talks</h3><p>Thousands of spoken lines in Kanpuriya, Bundeli, Awadhi, Malwi, Bhopali, Kannada and Hindi. People remember what you did today.</p></div>
-    <div class="card"><div class="ic">📻</div><h3>Rocky on the radio</h3><p>Your RJ reacts to everything – traffic jams, chases, crashes, rain – and helps you out when you are in trouble.</p></div>
-    <div class="card"><div class="ic">🚓</div><h3>Chases and trouble</h3><p>Police, troublemakers on bikes, and car owners who call their friends when you take their car. Escape, fight back, or get caught.</p></div>
-    <div class="card"><div class="ic">📦</div><h3>Jobs and missions</h3><p>Deliveries across the city, rescue requests, passengers to the airport – or just drive and explore.</p></div>
-  </div>
-</div></section>
-
+<!-- ================= CITIES ================= -->
 <section id="cities"><div class="wrap">
-  <h2>Cities</h2>
-  <p class="lead">Each city is a separate download, so the app stays small. Once downloaded, it plays offline.</p>
-  <div class="cities">
-    <span class="city">Bengaluru <small>ಕನ್ನಡ · हिंदी</small></span>
-    <span class="city">Kanpur <small>कानपुरिया</small></span>
-    <span class="city">Indore <small>मालवी</small></span>
-    <span class="city">Jabalpur <small>बुंदेली</small></span>
-    <span class="city">Prayagraj <small>अवधी</small></span>
-    <span class="city">Bhopal <small>भोपाली</small></span>
-    <span class="city">Patna <small>coming soon</small></span>
+  <div class="reveal"><div class="kicker">Boarding now</div><h2>Pick your <span class="grad">city</span></h2>
+  <p class="lead">Every city is the real map: its main roads, gallis, flyovers and junctions where they really are. And every city has its own voice. Press ▶ and hear it.</p></div>
+  <div class="tickets" id="tickets"></div>
+</div></section>
+
+<!-- ================= RADIO ================= -->
+<section id="radio" class="radio-sec"><div class="wrap">
+  <div class="reveal"><div class="kicker">Real in-game audio</div><h2>The city <span class="grad">talks back</span></h2>
+  <p class="lead">Rocky on the radio, people on the street, police, passengers, your family on the phone. Each city speaks its own dialect, and people remember what you did today. These are real clips from the game.</p></div>
+  <div class="fm reveal">
+    <div class="set">
+      <div class="dial">
+        <div class="name" id="fmName">Radio Rocky · Kanpur</div>
+        <div class="freq" id="fmFreq">93.5<small>FM</small></div>
+        <div class="scale" id="fmScale"></div>
+      </div>
+      <div class="spk"><div class="bigeq" id="bigeq"></div></div>
+      <div class="who" id="fmWho">Tap a clip to play ▶</div>
+    </div>
+    <div>
+      <div class="ctabs" id="ctabs"></div>
+      <div class="clips" id="clips"></div>
+    </div>
   </div>
 </div></section>
 
-<section id="screens"><div class="wrap">
-  <h2>Screenshots</h2>
-  <p class="lead">Real in-game pictures.</p>
-  <div class="shots">
-    <figure><img src="img/heli.jpg" alt="Helicopter flying over Kanpur" loading="lazy"><figcaption>Flying over Kanpur, following the route arrows below</figcaption></figure>
-    <figure><img src="img/car2.jpg" alt="Blue supercar at a city junction" loading="lazy"><figcaption>The blue supercar at a junction</figcaption></figure>
-    <figure><img src="img/plane2.jpg" alt="A380 on the runway" loading="lazy"><figcaption>The A380 lining up on the runway</figcaption></figure>
-    <figure><img src="img/horse.jpg" alt="Riding a horse down a city road" loading="lazy"><figcaption>Riding a horse down a city road</figcaption></figure>
-    <figure><img src="img/heli2.jpg" alt="Helicopter fly-by camera" loading="lazy"><figcaption>Cinematic camera: helicopter fly-by</figcaption></figure>
-    <figure><img src="img/car.jpg" alt="Driving through the city" loading="lazy"><figcaption>Driving through the city</figcaption></figure>
+<!-- ================= GARAGE ================= -->
+<section id="garage"><div class="wrap">
+  <div class="reveal"><div class="kicker">Choose your ride</div><h2>Anything that <span class="grad">moves</span></h2>
+  <p class="lead">You start every game in a blue supercar at a random place in the city. After that, anything goes.</p></div>
+  <div class="garage reveal">
+    <div class="screen" id="screen"><span class="tag" id="rideTag">SUPERCAR</span></div>
+    <div>
+      <div class="rides" id="rides"></div>
+      <div class="ride"><h3 id="rideName"></h3><p id="rideText"></p>
+        <div class="bar"><label>Speed <span id="v1"></span></label><div class="t"><div class="f" id="b1"></div></div></div>
+        <div class="bar"><label>Handling <span id="v2"></span></label><div class="t"><div class="f" id="b2"></div></div></div>
+        <div class="bar"><label>Chaos <span id="v3"></span></label><div class="t"><div class="f" id="b3"></div></div></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<section id="free"><div class="wrap">
-  <h2>Free to play</h2>
-  <p class="lead">The game is free. Some extras – more missiles, a free repair, a helicopter on demand, a quick trip across the city, a free revive – can be unlocked by choosing to watch a short ad. Ads are never forced in the middle of driving or flying.</p>
+<!-- ================= MOMENTS ================= -->
+<section id="moments" style="padding-top:40px"><div class="wrap">
+  <div class="reveal"><div class="kicker">Straight from the game</div><h2>Moments</h2></div>
+  <div class="film reveal" id="film">
+    <figure><img src="img/heli.jpg" alt="Helicopter over Kanpur" loading="lazy"><figcaption>Over the rooftops of Kanpur, following the route arrows</figcaption></figure>
+    <figure><img src="img/plane2.jpg" alt="A380 on the runway" loading="lazy"><figcaption>A380 lining up: take-off at 330 km/h</figcaption></figure>
+    <figure><img src="img/car2.jpg" alt="Supercar at a junction" loading="lazy"><figcaption>The blue supercar, your first ride every game</figcaption></figure>
+    <figure><img src="img/horse.jpg" alt="Riding a horse" loading="lazy"><figcaption>Gallop down the main road (horses get tired!)</figcaption></figure>
+    <figure><img src="img/heli2.jpg" alt="Cinematic camera" loading="lazy"><figcaption>Cinematic camera: helicopter fly-by</figcaption></figure>
+    <figure><img src="img/car.jpg" alt="City drive" loading="lazy"><figcaption>Evening drive through the city</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ================= FEATURES ================= -->
+<section style="padding-top:40px"><div class="wrap">
+  <div class="reveal"><div class="kicker">What's inside</div><h2>More than a <span class="grad">drive</span></h2></div>
+  <div class="feats reveal">
+    <div class="feat"><div class="ic">🚓</div><h3>Chases</h3><p>Police, troublemakers on bikes, and car owners who call their friends when you take their car. Escape, fight back, or get caught.</p></div>
+    <div class="feat"><div class="ic">📻</div><h3>Rocky on air</h3><p>Your RJ reacts live: traffic jams, crashes, chases, rain, festivals. He even talks you down to a safe landing.</p></div>
+    <div class="feat"><div class="ic">🛬</div><h3>Runway in every city</h3><p>Take off at 330 km/h, climb to 35,000 ft, fly through a storm, and land on the runway. A car picks you up.</p></div>
+    <div class="feat"><div class="ic">🪂</div><h3>Jump out</h3><p>Bail out of the helicopter or the plane with a parachute, and watch it come down.</p></div>
+    <div class="feat"><div class="ic">🚀</div><h3>Missiles</h3><p>40 missiles every game. Clear a jam, stop a chase. The helicopter fires 3 at once.</p></div>
+    <div class="feat"><div class="ic">📦</div><h3>Jobs &amp; missions</h3><p>Deliveries, a patient to hospital, a student late for an exam, a wedding to reach, or just drive and explore.</p></div>
+    <div class="feat"><div class="ic">📞</div><h3>Phone calls</h3><p>Your family calls while you drive, and they know if you got into trouble today.</p></div>
+    <div class="feat"><div class="ic">📴</div><h3>Plays offline</h3><p>Download a city once, then play without internet. Each city is a separate small download.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= FAIR PLAY ================= -->
+<section><div class="wrap fair">
+  <div class="reveal"><div class="kicker">Free to play</div><h2>Fair <span class="grad">by design</span></h2>
+  <p class="lead" style="margin-bottom:0">The whole game is free. Extras like more missiles, a free repair, a helicopter on demand, a quick trip across the city or a free revive can be unlocked by choosing to watch a short ad. You decide.</p></div>
+  <ul class="reveal">
+    <li><span class="ok">✓</span><div><b>No ads in the middle of driving or flying</b><span>An ad only plays when you tap "Watch ad".</span></div></li>
+    <li><span class="ok">✓</span><div><b>No account, no sign-up</b><span>Your progress stays on your phone.</span></div></li>
+    <li><span class="ok">✓</span><div><b>Changing city is always free</b><span>Hop between all six cities whenever you like.</span></div></li>
+    <li><span class="ok">✓</span><div><b>Made in India</b><span>By a small independent developer, for the cities we grew up in.</span></div></li>
+  </ul>
+</div></section>
+
+<!-- ================= FINAL ================= -->
+<section class="final"><div class="wrap">
+  <div class="kicker reveal">Coming soon on Google Play</div>
+  <h2 class="reveal">Ready to <span class="grad">feel your city?</span></h2>
+  <p class="lead reveal" style="margin:0 auto 26px">Seat belt on. Rocky is on air. The city is waiting.</p>
+  <div class="ctas reveal"><span class="btn main"><span style="font-size:22px">▶</span><span class="two"><small>COMING SOON ON</small>Google Play</span></span></div>
+  <div class="road"></div>
 </div></section>
 
 <footer><div class="wrap">
-  <div class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-data.html">Delete your data</a><a href="support.html">Support</a></div>
+  <div class="links"><a href="about.html">About</a><a href="how-to-play.html">How to play</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-data.html">Delete your data</a><a href="support.html">Support</a><a href="mailto:caneeturajput@gmail.com">Contact</a></div>
   <p>© 2026 Feel Your City · made in India by Neetu Singh Rajput.<br>Map data © OpenStreetMap contributors (ODbL). Feel Your City is a game: please drive safely and follow traffic rules in real life.</p>
 </div></footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script src="clips.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
