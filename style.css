@@ -53,3 +53,5 @@ footer{padding:34px 0 50px;color:var(--muted);font-size:14px}
 footer .links a{color:var(--muted);margin-right:16px}
 footer .links a:hover{color:var(--accent)}
 @media (max-width:640px){nav a{margin-left:10px;font-size:14px}nav a.hide-sm{display:none}.hero{min-height:70vh}section{padding:46px 0}}
+
+.doc .crumb{font-size:13px;opacity:.75;margin:0 0 4px}.doc ul.guides{list-style:none;padding:0}.doc ul.guides li{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.08)}.doc .more{line-height:1.9}
