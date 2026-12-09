@@ -11,6 +11,8 @@ const CITIES=[
   {id:'bpl',name:'Bhopal',script:'भोपाल',code:'BHO',dial:'Bhopali',known:'Lakes · shayari',fm:'94.3',c:'#38e1ff'},
   {id:'jbp',name:'Jabalpur',script:'जबलपुर',code:'JLR',dial:'Bundeli',known:'Narmada · Sanskardhani',fm:'92.7',c:'#b884ff'},
   {id:'prg',name:'Prayagraj',script:'प्रयागराज',code:'IXD',dial:'Awadhi',known:'Sangam · exam season',fm:'95.1',c:'#ff7a45'},
+  {id:'kol',name:'Kolkata',script:'কলকাতা',code:'CCU',dial:'Bangla',known:'Howrah Bridge · fuchka',fm:'96.7',c:'#ffd23f'},
+  {id:'jpr',name:'Jaipur',script:'जयपुर',code:'JAI',dial:'Jaipuri',known:'Pink City · kachori',fm:'97.3',c:'#ff6fa8'},
   {id:'pat',name:'Patna',script:'पटना',code:'PAT',dial:'Bhojpuri · Magahi',known:'Coming soon',c:'#888',soon:1}
 ];
 const CLIPS=window.CLIPS||{};
