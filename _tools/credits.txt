@@ -1,0 +1,37 @@
+A fictional game. Real streets and area names are used only as the map; shops and companies get made-up names; places of worship are not part of the game, and hospitals and schools cannot be damaged. Any likeness to real events or people is coincidence.
+
+Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) — openstreetmap.org/copyright
+
+Terrain heights: produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.
+
+Game engine: Unity. Unity is a trademark of Unity Technologies; this game is not endorsed by it.
+
+3D models (Sketchfab, CC BY 4.0): characters by Pixel_Monster; nature and sea: "Tropical Plants Pack M02P" by MozzarellaARC, "Grass pack (lowpoly, game-ready)" by LOLIPOP, "Low poly vegetation for games" by denoises, "Low Poly Forest Tree Pack" by 99.Miles, "Free Low Poly Yacth" by GameAssetsFin, "Sailboat" by Sergei, "Speedboat" by 3DDomino, "umbrella, wooden chair" by quyrommap, "Lifeguard Tower" by Sololopenko, "Animated Swimming Tropical Fish School Loop" by LasquetiSpice, "Game-Ready dolphin (Swimming)" by Allie2k, "Loggerhead Turtle" and "Tiger Shark" by Ra_in_coat; wildlife park: "Siberian Tiger" and "Reticulated Giraffe" by Animal Animator (animalanimator.com), "Realistic Animated Bear" and "Realistic Animated Elk" by WildMesh 3D, "Elephant" by rukh3d, "Animated Wolf Scene" by roo3d, "Rabbit Rigged", "Pigeon" and "Dove Bird Rigged" by FourthGreen, "Dump Truck" by ElectroNick (all changed); animal sounds (Wikimedia Commons): bear and tiger by Shizhao (CC BY 3.0), elephant by King, Soltis, Douglas-Hamilton et al. (CC BY 2.5), elk by Jim Pisarowicz and horse (public domain); "Cool Man" by ardhanaputra; "Business Man - Low Polygon game character" by manoeldarochadeoliveira; "low-poly AUG A4" by D_U; "Machine Gun" by Alexeykzm425; "RPG7 Rocket Launcher" by Ivan008; "Toon_Granade" by faroface; "enemy" (bodyguards) by DJMaesen; cars: "Fictional supercar - V12 Goblin" by ollitei, "Modern Sport Car 3D Concept - Firestorm Inferno" by jojoclaim, "Coupeox futuristic vehicle" by kolani3d, "Black Sunshine" by NETRUNNER_pl, "Luxury concept car" by LagzDesign, "Substance Futuristic Sports Car" by Samize (model by Dennis Haupt), "Generic Sport Coupé Car" by MMC Works, "Gourami - Luxury Saloon" by Fishboe, "Muscle Car [Low Poly]" by Islide, "Generic passenger car pack" by Comrade1280 — creativecommons.org/licenses/by/4.0
+
+Characters "Shorts", "Hoodie", "Sweater", "Blazer", "Shirt" and "Jeans": Adobe Mixamo (mixamo.com). City street furniture, plants and textures: Poly Haven (polyhaven.com, CC0).
+
+City vehicles (police sedan, taxi, ambulance, buses, fire, tow, garbage and postal trucks): "Generic civil service vehicles pack" by Comrade1280 (CC BY 4.0).
+
+Fonts: Baloo 2 and others (SIL Open Font License)
+
+Shop, company and building names are fictional parodies. Any resemblance to real businesses is coincidental.
+
+Feel Your City is not endorsed by OpenStreetMap, Copernicus, the European Union, ESA or any vehicle or aircraft manufacturer.
+Emoji pictures on the buttons: Noto Emoji by Google (github.com/googlefonts/noto-emoji), Apache License 2.0.
+
+Street voices: made with Piper (open source, offline). Voices: joe (CC0), kristin, john, norman, bryce (LibriVox, public domain);
+cori, trained on the Hi-Fi Multi-Speaker English TTS Dataset by NVIDIA (CC BY 4.0); libritts_r, trained on LibriTTS-R (CC BY 4.0).
+Sounds (CC0 / public domain, thank you): Kenney (kenney.nl: Impact Sounds, RPG Audio, Interface Sounds, Casino Audio); OpenGameArt CC0:
+domasx2 (racing car engine loops), GGBotNet (car sound effects pack), qubodup (crash), WuxiaScrub (helicopter), jasinski and transitking (beach waves),
+Rango Mango (seagulls), IgnasD (traffic, wind), Thimras (park ambiences), isaiah658 (birds), rubberduck (water sounds), Luke.RUSTLTD (wind).
+Mountain, cliff, grass, bush, sand and snow textures of the wild south: ambientCG (ambientcg.com, CC0): Rock035, Rock058, Grass004, Moss002, Ground054, Snow010A.
+Penguins of the wild south: "African penguin (Spheniscus demersus) Low poly" by Major (majorgalah), Sketchfab, CC BY 4.0.
+Sheep of the wild south: "Sheep" by kenchoo, Sketchfab, CC BY 4.0, animated from "Nz Inbred Sheep" by MightyGangsta13, CC BY 4.0.
+Beach and sky models (Sketchfab, CC BY 4.0, thank you): "Hot Air Balloons" by spacelynxcanfly; "Parachute - Low Poly" by calebcram;
+"Jetski" by cm21; "Wooden Easel Stand - Game asset" by filipp.aronovits.
+Rocket launcher model by javadbayat, Sketchfab, CC BY 4.0.
+Airliner model by Nobilis 2 (nobilishornet2), Sketchfab, CC BY 4.0.
+Dinosaur park sounds (PRIMEVAL RIDGE): made in-house by slowing, layering and filtering the animal recordings (tiger, elephant, bear, elk, horse) and impact sounds (crash, glass, wood, punch) credited above, plus code-made noise and hum; no film sounds used.
+Dinosaurs of PRIMEVAL RIDGE (Sketchfab, CC BY 4.0, thank you): "Tyrannosaurus rex – Animated" by animalanimator (animalanimator.com, https://animalanimator.com/free-3d-animated-t-rex-reference/), "PBR Velociraptor (Animated)" by Ferocious Industries (ferociousindustries.matthias), "Running Triceratop" by nobilishornet, "Animated Argentinosaurus (Free)" by AneesAnimates, "Male Pteranodon - Natural Locomotion Rig" by animalanimator; sizes and poses changed for the game.
+Fighter jets (Sketchfab, CC BY 4.0): "Fictional 6th Gen Fighter" by yoshikawa_Kosuke; "Concept jet" by wokom.
+Jet engine sound: "Jet engine takeoff" by dklon (OpenGameArt, CC BY 3.0).
