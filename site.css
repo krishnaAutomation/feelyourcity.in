@@ -169,3 +169,18 @@ button.btn{font-family:inherit;cursor:pointer}
 .snd[aria-pressed="true"]{background:var(--y);color:#111}
 .brand img{width:48px;height:48px;border-radius:0}
 .hero-logo{width:clamp(120px,14vw,170px);height:auto;margin:0 0 4px -8px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+/* hero slideshow: 3 Full HD game pictures, 7 s each, slow zoom, cross-fade */
+.hero .slides{position:absolute;inset:0;overflow:hidden}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;animation:slide 21s infinite}
+.hero .slides img:nth-child(1){animation-delay:0s;opacity:1}
+.hero .slides img:nth-child(2){animation-delay:7s}
+.hero .slides img:nth-child(3){animation-delay:14s}
+@keyframes slide{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
+.hero:after{background:linear-gradient(90deg,rgba(7,8,13,.78) 0%,rgba(7,8,13,.45) 38%,rgba(7,8,13,0) 62%),linear-gradient(180deg,rgba(7,8,13,0) 55%,rgba(7,8,13,.6) 85%,var(--bg) 100%)}
+@media(max-width:700px){.hero .slides img{object-position:58% 20%}.hero:after{background:linear-gradient(180deg,rgba(7,8,13,0) 15%,rgba(7,8,13,.55) 45%,rgba(7,8,13,.9) 75%,var(--bg) 100%)}}
+@media(prefers-reduced-motion:reduce){.hero .slides img{animation:none}.hero .slides img:nth-child(n+2){display:none}}
+@media(min-width:901px){
+ .hero .slides{left:34%}
+ .hero:after{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 33%,rgba(7,8,13,.55) 40%,rgba(7,8,13,0) 52%),linear-gradient(180deg,rgba(7,8,13,0) 70%,var(--bg) 100%)}
+ .hero h1{max-width:640px}
+}

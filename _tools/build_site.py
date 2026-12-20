@@ -100,6 +100,17 @@ document.querySelectorAll('a[href$="#dino-park"]').forEach(function(x){{x.addEve
         f.write(doc)
     return fname
 
+def hero_media():
+    v = os.path.join(ROOT, 'img', 'video', 'hero.mp4')
+    if os.path.exists(v):
+        return '<video autoplay muted loop playsinline preload="auto" poster="/img/video/hero.jpg" aria-label="A T-rex chases a car through the city"><source src="/img/video/hero.mp4" type="video/mp4"></video>'
+    alts = ["The giant dinosaur stands over the road in front of a car", "The giant dinosaur walks between city buildings", "The giant dinosaur breaks through its wall"]
+    out = '<div class="slides">'
+    for i, a in enumerate(alts, 1):
+        lz = ' fetchpriority="high"' if i == 1 else ' loading="lazy"'
+        out += f'<img src="/img/hero/hero-{i}.webp" srcset="/img/hero/hero-{i}-m.webp 960w, /img/hero/hero-{i}.webp 1920w" sizes="100vw" width="1920" height="1080" alt="{a}"{lz}>'
+    return out + '</div>'
+
 PAGES = []
 def add(*a, **k): PAGES.append(page(*a, **k))
 
@@ -135,7 +146,7 @@ gal = "".join(img(n, a) for n, a in [("titan", "The giant Titan breaks out"), ("
 
 home = f'''
 <section class="hero" style="padding:0">
-{img("hero", "A red sports car races along a city road while a Tyrannosaurus walks across the street", big=True, eager=True)}
+{hero_media()}
 <div class="wrap">
 <img class="hero-logo" src="/img/logo-480.webp" width="240" height="240" alt="Feel Your City logo">
 <h1>One open world. <span class="y">Drive it, fly it, survive it.</span></h1>
