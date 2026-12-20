@@ -9,11 +9,12 @@ PICK = {'titan': 'dino/d_08c_titan_eats_car_0', 'dino-chase': 'dino/d_30_film', 
         'storm': 'city/chaos_storm', 'paint': 'city/paint_shop', 'beach': 'drive/c_beach', 'jungle': 'drive/c_jungle',
         'mountains': 'drive/c_stunt_air', 'heli-sea': 'drive/r_48_carry', 'coast-pier': 'drive/s_boat', 'sea': 'drive/s_swim',
         'fjord': 'nz/1_fjord', 'cove': 'nz/16_amber_cove_boats', 'frost-cruise': 'nz/17_frost_cruise', 'skywire': 'nz/13_skywire_bridge',
-        'arch-bridge': 'nz/23_arch_bridge', 'race': 'nz/20_race_grid_cinematic', 'ocean': 'drive/r_36_carry', 'boat-race': 'nz/30_water_cove'}
+        'arch-bridge': 'nz/23_arch_bridge', 'race': 'nz/20_race_grid_cinematic', 'ocean': 'drive/r_36_carry', 'boat-race': 'nz/30_water_cove',
+        'ship-air': '../../Assets/Resources/UI/places/hero_ship.jpg', 'zoo-gate': '../../Assets/Resources/UI/places/hero_zoo.jpg'}
 os.makedirs(SRC, exist_ok=True)
 for n, g in PICK.items():
     s = os.path.join(SRC, n + '.png')
-    if '--copy' in sys.argv: shutil.copy(os.path.join(GAME, g + '.png'), s)
+    if '--copy' in sys.argv: shutil.copy(os.path.join(GAME, g if '.' in os.path.basename(g) else g + '.png'), s)
     im = Image.open(s).convert('RGB')
     w, h = im.size
     if w * 9 != h * 16:   # 1600x720 Frostfern pictures: centre 16:9 cut
