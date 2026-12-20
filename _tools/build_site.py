@@ -69,7 +69,7 @@ def page(fname, title, desc, body, og="hero", noindex=False, redirect=None):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/img/fyc-192.png" width="36" height="36" alt=""><span>FEEL <b>YOUR CITY</b></span></a>
+<a class="brand" href="/"><img src="/img/logo-160.webp" width="48" height="48" alt=""><span>FEEL <b>YOUR CITY</b></span></a>
 <input type="checkbox" id="m" aria-label="Menu"><label class="burger" for="m" aria-label="Open menu"><span></span><span></span><span></span></label>
 <nav class="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, og="hero", noindex=False, redirect=None):
 </main>
 <footer><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="/"><img src="/img/fyc-192.png" width="36" height="36" alt=""><span>FEEL <b>YOUR CITY</b></span></a>
+<div><a class="brand" href="/"><img src="/img/logo-160.webp" width="48" height="48" alt=""><span>FEEL <b>YOUR CITY</b></span></a>
 <p style="margin-top:10px">An open-world city game for Android phones. One fictional city with a sea, a cruise ship, a safari park, a dinosaur park and a wild frozen north. Plays offline. Free.</p>
 {play_badge()}</div>
 <div><h4>Game</h4><a href="/attractions.html">Attractions</a><a href="/features.html">Features</a><a href="/how-to-play.html">How to play</a><a href="/whats-new.html">What's new</a><a href="/about.html">About</a></div>
@@ -137,7 +137,7 @@ home = f'''
 <section class="hero" style="padding:0">
 {img("hero", "A red sports car races along a city road while a Tyrannosaurus walks across the street", big=True, eager=True)}
 <div class="wrap">
-<div class="logo-word">FEEL YOUR CITY</div>
+<img class="hero-logo" src="/img/logo-480.webp" width="240" height="240" alt="Feel Your City logo">
 <h1>One open world. <span class="y">Drive it, fly it, survive it.</span></h1>
 <p class="lead">A whole city on your phone: streets, sea, sky and wild land. Fly fighter jets, sail to a cruise ship, ride a tiger, outrun the police and run from a dinosaur. Plays offline.</p>
 <div class="btns">{play_badge()}<a class="btn" href="/attractions.html">See the attractions</a><button class="btn snd" id="snd" type="button" aria-pressed="false">🔊 <span>Sound on</span></button></div>
