@@ -105,7 +105,8 @@ document.querySelectorAll('a[href$="#dino-park"]').forEach(function(x){{x.addEve
 def hero_media():
     v = os.path.join(ROOT, 'img', 'video', 'hero.mp4')
     if os.path.exists(v):
-        return '<video autoplay muted loop playsinline preload="auto" poster="/img/video/hero.jpg" aria-label="A T-rex chases a car through the city"><source src="/img/video/hero.mp4" type="video/mp4"></video>'
+        return ('<video autoplay muted loop playsinline preload="auto" poster="/img/video/hero.webp" aria-label="A T-rex chases a car through the city and grabs it">'
+                '<source src="/img/video/hero-m.mp4" type="video/mp4" media="(max-width: 900px)"><source src="/img/video/hero.mp4" type="video/mp4"></video>')
     alts = [(2, "The giant dinosaur walks between city buildings"), (3, "The giant dinosaur breaks through its wall"), (1, "The giant dinosaur stands over the road in front of a car")]
     out = '<div class="slides">'
     for n, (i, a) in enumerate(alts, 1):
