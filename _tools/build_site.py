@@ -25,7 +25,7 @@ def play_badge():
 
 def img(name, alt, cls="", big=False, eager=False):
     f = f"/img/shots/{name}.webp" if big else f"/img/shots/{name}-s.webp"
-    w, h = (1280, 576) if big else (640, 288)
+    w, h = (1280, 720) if big else (640, 360)
     lz = "" if eager else ' loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
     return f'<img src="{f}" width="{w}" height="{h}" alt="{html.escape(alt)}"{c}{lz}>'
@@ -44,6 +44,7 @@ def page(fname, title, desc, body, og="hero", noindex=False, redirect=None):
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.className="js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(full_title)}</title>
@@ -86,6 +87,12 @@ def page(fname, title, desc, body, og="hero", noindex=False, redirect=None):
 </div>
 <div class="legal">© 2026 Feel Your City · made by Neetu Singh Rajput · A fictional game: places, people, shops and events are made up. Google Play is a trademark of Google LLC.</div>
 </div></footer>
+<script>(function(){{var e=document.querySelectorAll(".card,.place,.spot,.head,.box");if(!("IntersectionObserver"in window)){{e.forEach(function(x){{x.classList.add("on")}});return}}var o=new IntersectionObserver(function(a){{a.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add("on");o.unobserve(x.target)}}}})}},{{rootMargin:"0px 0px -8% 0px"}});e.forEach(function(x){{x.classList.add("rv");o.observe(x)}})}})();</script>
+<script>(function(){{var b=document.getElementById("snd");if(!b)return;var on=false,bed,t,A=function(n,v){{var a=new Audio("/audio/"+n+".mp3");a.volume=v;return a}};
+function roar(){{if(!on)return;var s=A("step_giant_0",.8);s.play();setTimeout(function(){{if(on)A(Math.random()<.5?"rex_roar_0":"rex_roar_2",.9).play()}},450);t=setTimeout(roar,11000+Math.random()*9000)}}
+b.addEventListener("click",function(){{on=!on;b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound off":"Sound on";
+if(on){{if(!bed){{bed=A("city_traffic",.35);bed.loop=true}}bed.play();roar()}}else{{if(bed)bed.pause();clearTimeout(t)}}}});
+document.querySelectorAll('a[href$="#dino-park"]').forEach(function(x){{x.addEventListener("mouseenter",function(){{if(on)A("rex_roar_2",.7).play()}})}})}})();</script>
 </body>
 </html>
 '''
@@ -110,21 +117,21 @@ places = [
 tiles = "".join(f'<a class="place {c}" href="/attractions.html#{a}">{img(i, t, big=(c=="big"))}<span>{t}<small>{s}</small></span></a>' for a, i, c, t, s in places)
 
 feats = [
- ("missions", "mission", "Story missions", "Meet the locals, take their jobs, chase stolen cars and earn big coin rewards."),
+ ("missions", "mission-drive", "Story missions", "Meet the locals, take their jobs, chase stolen cars and earn big coin rewards."),
  ("police", "arrest", "Police chases", "Wanted stars, roadblocks and a police helicopter. Escape, or get cuffed for real."),
  ("jets", "jet", "Fighter jets", "Take off at over 1,000 km/h, fire rockets and roll between towers."),
- ("skydiving", "skydive", "Skydiving", "Bail out high above the city, free-fall, open the chute and glide down."),
+ ("skydiving", "heli-city", "Skydiving", "Bail out high above the city, free-fall, open the chute and glide down."),
  ("helicopters", "heli-sea", "Helicopters", "Helipads all over the map. Fly over the sea, the ship and the park."),
  ("boats", "boat-race", "Boats", "Yachts, speedboats and sailboats that ride real waves."),
- ("crew", "crew", "AI crew mates", "Hire a crew that follows you, fights for you, rides with you and even swims."),
+ ("crew", "rival", "AI crew mates", "Hire a crew that follows you, fights for you, rides with you and even swims."),
  ("damage", "crash", "Breakable cars", "Dents, fire, flips and explosions. Street lamps, benches and bins break too."),
  ("paint", "paint", "Paint shop & car wash", "Give your ride a new colour, then wash it by hand."),
  ("chaos", "fire", "Chaos events", "Snatchers, heists, riots, storms, rockfalls and fires. The city is never quiet."),
 ]
 fcards = "".join(f'<a class="card" href="/features.html#{a}">{img(i, t)}<div class="in"><h3>{t}</h3><p>{d}</p></div></a>' for a, i, t, d in feats)
 gal = "".join(img(n, a) for n, a in [("titan", "The giant Titan breaks out"), ("ship-pool", "Pool deck of the cruise ship"), ("waterfall", "Waterfall in Frostfern"),
-      ("zoo-ride", "Riding a tiger in the safari park"), ("jet-sky", "Fighter jet high above the clouds"), ("ship-dance", "Dance party on the ship"),
-      ("arch-bridge", "Arch bridge over a fjord"), ("raptor", "Raptor in the dinosaur park"), ("wash", "Washing a car by hand"), ("race", "Street race in Frostfern")])
+      ("zoo-ride", "Riding a tiger in the safari park"), ("ship-stage", "The cruise ship at sea"), ("ship-party", "Party deck on the ship"),
+      ("arch-bridge", "Arch bridge over a fjord"), ("raptor", "Raptor in the dinosaur park"), ("penguins", "Penguins in Frostfern"), ("race", "Street race in Frostfern")])
 
 home = f'''
 <section class="hero" style="padding:0">
@@ -133,7 +140,7 @@ home = f'''
 <div class="logo-word">FEEL YOUR CITY</div>
 <h1>One open world. <span class="y">Drive it, fly it, survive it.</span></h1>
 <p class="lead">A whole city on your phone: streets, sea, sky and wild land. Fly fighter jets, sail to a cruise ship, ride a tiger, outrun the police and run from a dinosaur. Plays offline.</p>
-<div class="btns">{play_badge()}<a class="btn" href="/attractions.html">See the attractions</a></div>
+<div class="btns">{play_badge()}<a class="btn" href="/attractions.html">See the attractions</a><button class="btn snd" id="snd" type="button" aria-pressed="false">🔊 <span>Sound on</span></button></div>
 <div class="facts"><span class="chip"><b>Free</b> to play</span><span class="chip"><b>Offline</b> after install</span><span class="chip"><b>No</b> account</span><span class="chip">Ads only when <b>you tap</b></span></div>
 </div>
 </section>
@@ -155,8 +162,8 @@ home = f'''
 
 <section>
 <div class="wrap">
-<div class="head"><span class="kicker">Screenshots</span><h2>Real pictures from the game</h2><p>Swipe to see more. All taken in the game on a normal PC test run.</p></div>
-<div class="gallery">{gal}</div>
+<div class="head"><span class="kicker">Screenshots</span><h2>Real pictures from the game</h2><p>All pictures are taken in the game.</p></div>
+<div class="strip"><div class="run">{gal}{gal}</div></div>
 </div>
 </section>
 
@@ -175,21 +182,21 @@ add("index.html", "Feel Your City · open-world city game for Android", "An open
 spots = [
  ("city", "The City", ["heli-city", "chase", "rival"], "Downtown towers, wide main roads, flyovers, shop streets and quiet neighbourhoods, full of traffic and people who react to what you do.",
   ["Drive anything on the road: supercars, muscle cars, taxis, buses, fire trucks", "Police that chase, block roads and arrest", "Street life: shops, crowds, snatchers and rival crews", "Helipads and locked cars to unlock"], "You start here. Tap the menu and pick <b>City</b> on the place screen any time."),
- ("coast", "Sunset Beach & the pier", ["beach", "sea", "mountains"], "A long sandy coast on the west side of the city with a wooden pier, umbrellas, a lifeguard tower, a beach village and people playing football.",
+ ("coast", "Sunset Beach & the pier", ["beach", "coast-pier", "coast-village"], "A long sandy coast on the west side of the city with a wooden pier, umbrellas, a lifeguard tower, a beach village and people playing football.",
   ["Swim and dive (watch your air bar)", "Football on the sand", "Boats at the pier", "SOS rescue: a helicopter lifts you out of the sea"], "Drive west to the Coast Road, or pick <b>Beach</b> on the place screen."),
  ("ocean", "The Open Ocean", ["cove", "boat-race", "frost-cruise"], "Deep blue water with islands, real waves and sea life: fish schools, turtles, leaping dolphins and a shark in the deep.",
   ["Yachts, speedboats and sailboats with wave physics and jumps", "Boat races against rivals", "Dolphins, turtles and fish", "A shark in deep water: punch free or swim fast"], "Take a boat from the pier, or fly out by helicopter."),
- ("cruise-ship", "The Cruise Ship", ["ship", "ship-pool", "ship-slides", "ship-dance"], "A huge cruise ship anchored off the coast. Climb aboard and explore every deck.",
+ ("cruise-ship", "The Cruise Ship", ["ship-stage", "ship-pool", "ship-slides"], "A huge cruise ship anchored off the coast. Climb aboard and explore every deck.",
   ["Pool with a glass dome and water slides", "Pub with drinks and a barman", "Dance floor and party deck", "Badminton and billiards", "Helipad on deck, guards on duty"], "Swim or boat out to the ladders, land on the helipad, or pick <b>Cruise ship</b> on the place screen."),
- ("safari-park", "Wild Horizon Safari Park", ["zoo-friends", "zoo-ride", "zoo-air"], "A big wildlife park with tigers, giraffes, bears, elk, elephants, wolves and more.",
+ ("safari-park", "Wild Horizon Safari Park", ["zoo-friends", "zoo-ride", "zoo-bear"], "A big wildlife park with tigers, giraffes, bears, elk, elephants, wolves and more.",
   ["Feed the animals", "Animal friends who follow you: STAY or COME", "Ride a tiger", "Caged lorry to carry animals"], "Follow the paw sign on the minimap, or pick <b>Safari park</b> on the place screen."),
  ("dino-park", "Primeval Ridge Dinosaur Park", ["titan", "dino-chase", "raptor"], "Walled pens with a T-rex, a raptor pack, a horned dinosaur and the giant Titan. Open the gates if you dare.",
   ["OPEN GATE and OPEN TITAN GATE buttons, pressed by you", "The Titan breaks out, brings buildings down and eats cars", "Raptors hunt in packs; sleep darts stop them", "Hide from the T-rex, fight back from a helicopter"], "Follow the dino sign on the minimap. Read the <a href=\"/dinosaur-park-guide.html\">dinosaur park guide</a>."),
  ("jungle", "Jungle & Mountains", ["jungle", "mountains"], "Green jungle trails and rocky hills between the city and the sea, with viewpoints over the coast.",
   ["Off-road driving on dirt trails", "Wild plants and trees you can hide behind", "Hilltop views of the ocean"], "Drive out of the city towards the coast, or pick <b>Jungle</b> on the place screen."),
- ("frostfern", "Frostfern Ranges", ["fjord", "waterfall", "arch-bridge", "race"], "A wild northern land across the great Skywire Bridge: deep fjords, tall waterfalls, a glacier lake, golden beaches and mountain passes.",
+ ("frostfern", "Frostfern Ranges", ["fjord", "waterfall", "skywire"], "A wild northern land across the great Skywire Bridge: deep fjords, tall waterfalls, a glacier lake, golden beaches and mountain passes.",
   ["Skywire Bridge, a 424 m suspension bridge", "Whitecap Pass hairpin road up to Icemere Lake", "Amber Cove beach and Mistveil Sound", "Street races against four AI hypercars", "Penguins, sheep, elk, wolves at the camps, rockfalls"], "Locked at first: watch one short ad (your choice) to open it for 12 hours. Read the <a href=\"/frostfern-guide.html\">Frostfern guide</a>."),
- ("sky", "The Sky", ["jet-sky", "skydive", "heli-rockets"], "The whole map is open from the air.",
+ ("sky", "The Sky", ["jet", "heli-sea", "heli-rockets"], "The whole map is open from the air.",
   ["Fighter jets at over 1,000 km/h", "Helicopters from helipads, or call one to you", "Skydiving with a parachute", "Hot-air balloons you can jump from"], "Find a helipad, or use the helicopter button on the top bar."),
 ]
 sp = ""
@@ -205,15 +212,15 @@ add("attractions.html", "Attractions", "Every famous place in Feel Your City: th
 
 # ---------------------------------------------------------------- FEATURES
 fdet = [
- ("missions", "Story missions", ["mission", "mission-drive"], "Locals have jobs for you. A harbour captain hands you her old car, a garage owner needs a stolen car back, and every job pays coins.", ["Talk to people with a job marker", "Drive, chase, ram and bring things back", "Retry any time if it goes wrong"]),
+ ("missions", "Story missions", ["mission-drive", "chase"], "Locals have jobs for you. A harbour captain hands you her old car, a garage owner needs a stolen car back, and every job pays coins.", ["Talk to people with a job marker", "Drive, chase, ram and bring things back", "Retry any time if it goes wrong"]),
  ("police", "Police chases and real arrests", ["arrest", "chase"], "Break the law and the stars go up. Police cars chase you, set roadblocks and send a helicopter. If they catch you on foot, you are cuffed and taken in.", ["Wanted stars from 1 to 5", "Roadblocks, police helicopter, officers on foot", "Escape by losing them, or give up", "Police can be turned off in the menu for calm driving"]),
- ("jets", "Fighter jets", ["jet", "jet-sky"], "Two fictional fighter jets. Climb above the clouds, break 1,000 km/h and fire rockets.", ["UP and LAND buttons", "20 rockets per flight", "Cockpit and chase cameras"]),
- ("skydiving", "Skydiving", ["skydive", "freefall"], "Jump from a helicopter or a hot-air balloon. Free-fall, then the parachute opens and you glide to the ground or into the sea.", ["Steer while you glide", "Land on roofs, roads or water"]),
+ ("jets", "Fighter jets", ["jet", "heli-city"], "Two fictional fighter jets. Climb above the clouds, break 1,000 km/h and fire rockets.", ["UP and LAND buttons", "20 rockets per flight", "Cockpit and chase cameras"]),
+ ("skydiving", "Skydiving", ["heli-city", "sea"], "Jump from a helicopter or a hot-air balloon. Free-fall, then the parachute opens and you glide to the ground or into the sea.", ["Steer while you glide", "Land on roofs, roads or water"]),
  ("helicopters", "Helicopters", ["heli-sea", "heli-rockets"], "Helipads across the map, police and army choppers in the sky, and a button that calls a helicopter to you.", ["Rockets against chasing choppers", "Land on water, on the ship's helipad or on the street", "SOS rescue with a rope"]),
  ("boats", "Boats", ["boat-race", "cove"], "Yachts, speedboats and sailboats float on real waves, jump over swell and slam down.", ["Speedometer and spray", "Boat races and rivals at sea", "Step out onto the pier, the beach or into the water"]),
- ("crew", "AI crew mates and bodyguards", ["crew", "rival"], "Hire a crew. They follow you, get in your car, fight when you fight and swim after you. Tell them to STAY or COME.", ["Bodyguards who protect you", "Crew mates who join street fights", "Rival crews who steal cars and pick fights"]),
+ ("crew", "AI crew mates and bodyguards", ["rival", "zoo-friends"], "Hire a crew. They follow you, get in your car, fight when you fight and swim after you. Tell them to STAY or COME.", ["Bodyguards who protect you", "Crew mates who join street fights", "Rival crews who steal cars and pick fights"]),
  ("damage", "Breakable cars and streets", ["crash", "dented"], "Cars dent where they hit, catch fire, flip and explode. Street lamps, benches, hydrants, bins and rails break when you drive through them.", ["Damage meter on the dashboard", "Repair with the mechanic", "Nothing is a ghost wall: if it looks solid, it is solid"]),
- ("paint", "Paint shop and car wash", ["paint", "wash"], "Drive into the paint shop for a new colour, then wash your car by hand with the hose until it shines.", ["Choose a colour", "Hand wash with a progress bar"]),
+ ("paint", "Paint shop and car wash", ["paint", "dented"], "Drive into the paint shop for a new colour, then wash your car by hand with the hose until it shines.", ["Choose a colour", "Hand wash with a progress bar"]),
  ("chaos", "Chaos events", ["fire", "storm"], "The city reacts. Bag snatchers, robbers, heists, protests, beach brawls, petrol fires, storms, and in Frostfern rockfalls and wolves.", ["Help people or stay out of it", "Witnesses call the police", "Every trip is different"]),
 ]
 fd = ""
@@ -254,8 +261,8 @@ add("how-to-play.html", "How to play", "Controls and tips for Feel Your City: wa
 # ---------------------------------------------------------------- GUIDES
 guides = [
  ("police-chase-guide.html", "arrest", "Police chases", "How wanted stars work, and how to escape."),
- ("earn-money-guide.html", "mission", "Earn coins", "Missions, races and other ways to get rich."),
- ("crew-mates-guide.html", "crew", "Crew mates", "Hire a crew and bodyguards, and make them follow you."),
+ ("earn-money-guide.html", "mission-drive", "Earn coins", "Missions, races and other ways to get rich."),
+ ("crew-mates-guide.html", "rival", "Crew mates", "Hire a crew and bodyguards, and make them follow you."),
  ("dinosaur-park-guide.html", "titan", "Dinosaur park", "Open the gates, survive the Titan."),
  ("frostfern-guide.html", "fjord", "Frostfern Ranges", "Unlock the wild north and find every spot."),
  ("attractions.html", "ship", "All attractions", "Every famous place in the city."),
@@ -276,7 +283,7 @@ guide("police-chase-guide.html", "Police chase guide", "How wanted stars, roadbl
 <h2>Getting arrested</h2>
 <p>If officers catch you on foot, you are cuffed and taken in. You lose some coins but keep playing. If you just want to cruise, set <b>Police: OFF</b> in the menu.</p>''')
 
-guide("earn-money-guide.html", "How to earn coins", "Ways to earn coins in Feel Your City: missions, races, jobs and rewards.", "mission", '''
+guide("earn-money-guide.html", "How to earn coins", "Ways to earn coins in Feel Your City: missions, races, jobs and rewards.", "mission-drive", '''
 <ul><li><b>Story missions:</b> each job pays thousands of coins. Look for people with a job marker.</li>
 <li><b>Races:</b> beat the AI hypercars in Frostfern or rivals at sea.</li>
 <li><b>Stop the bad guys:</b> catch snatchers and stop stolen cars.</li>
@@ -285,7 +292,7 @@ guide("earn-money-guide.html", "How to earn coins", "Ways to earn coins in Feel 
 <h2>What coins buy</h2>
 <p>Garage cars, repairs, the paint shop and more. Coins are game money only; they have no real value.</p>''')
 
-guide("crew-mates-guide.html", "Crew mates and bodyguards", "How to hire AI crew mates and bodyguards in Feel Your City and give them orders.", "crew", '''
+guide("crew-mates-guide.html", "Crew mates and bodyguards", "How to hire AI crew mates and bodyguards in Feel Your City and give them orders.", "rival", '''
 <p>You do not have to face the city alone.</p>
 <h2>Bodyguards</h2>
 <p>Walk up to a bodyguard and tap <b>FOLLOW</b>. They follow you on foot, jump into your car, swim after you and fight anyone who attacks you. Tap <b>STAY</b> to leave them somewhere and <b>COME</b> to call them back.</p>
@@ -439,7 +446,7 @@ cred_src = os.path.join(ROOT, "_tools", "credits.txt")
 paras = [p.strip() for p in open(cred_src, encoding="utf-8").read().split("\n\n") if p.strip()]
 cr = "".join(f"<p>{html.escape(p).replace(chr(10), '<br>')}</p>" for p in paras)
 add("credits.html", "Credits", "Credits and licences for Feel Your City: map data, 3D models, sounds, voices and fonts. Thank you to every author.",
-    f'<section class="page"><div class="wrap"><span class="kicker">Thank you</span><h1>Credits</h1><p class="muted">Feel Your City is built with the help of many generous creators. Every Creative Commons author is named here, as in the game.</p><div class="note">Website screenshots are taken from the game. Website font: Baloo 2 (SIL Open Font License).</div>{cr}</div></section>')
+    f'<section class="page"><div class="wrap"><span class="kicker">Thank you</span><h1>Credits</h1><p class="muted">Feel Your City is built with the help of many generous creators. Every Creative Commons author is named here, as in the game.</p><div class="note">Website screenshots are taken from the game. Website font: Baloo 2 (SIL Open Font License). Website sounds (city traffic, dinosaur roar and steps) come from the game and are credited below.</div>{cr}</div></section>')
 
 # ---------------------------------------------------------------- 404
 add("404.html", "Page not found", "This page does not exist.", f'<section class="page"><div class="wrap" style="text-align:center"><h1>Wrong turn</h1><p class="muted">This page does not exist. Maybe the Titan ate it.</p>{img("titan", "The Titan", big=True)}<p style="margin-top:20px"><a class="btn" href="/">Back to the city</a></p></div></section>', noindex=True)

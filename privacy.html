@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.className="js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy Policy · Feel Your City</title>
@@ -88,5 +89,11 @@
 </div>
 <div class="legal">© 2026 Feel Your City · made by Neetu Singh Rajput · A fictional game: places, people, shops and events are made up. Google Play is a trademark of Google LLC.</div>
 </div></footer>
+<script>(function(){var e=document.querySelectorAll(".card,.place,.spot,.head,.box");if(!("IntersectionObserver"in window)){e.forEach(function(x){x.classList.add("on")});return}var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});e.forEach(function(x){x.classList.add("rv");o.observe(x)})})();</script>
+<script>(function(){var b=document.getElementById("snd");if(!b)return;var on=false,bed,t,A=function(n,v){var a=new Audio("/audio/"+n+".mp3");a.volume=v;return a};
+function roar(){if(!on)return;var s=A("step_giant_0",.8);s.play();setTimeout(function(){if(on)A(Math.random()<.5?"rex_roar_0":"rex_roar_2",.9).play()},450);t=setTimeout(roar,11000+Math.random()*9000)}
+b.addEventListener("click",function(){on=!on;b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound off":"Sound on";
+if(on){if(!bed){bed=A("city_traffic",.35);bed.loop=true}bed.play();roar()}else{if(bed)bed.pause();clearTimeout(t)}});
+document.querySelectorAll('a[href$="#dino-park"]').forEach(function(x){x.addEventListener("mouseenter",function(){if(on)A("rex_roar_2",.7).play()})})})();</script>
 </body>
 </html>

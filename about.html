@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.className="js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About · Feel Your City</title>
@@ -31,7 +32,7 @@
 </div></header>
 <main id="main">
 <section class="page"><div class="wrap"><span class="kicker">About</span><h1>About Feel Your City</h1>
-<figure><img src="/img/shots/ship.webp" width="1280" height="576" alt="The cruise ship off the coast" loading="lazy" decoding="async"></figure>
+<figure><img src="/img/shots/ship.webp" width="1280" height="720" alt="The cruise ship off the coast" loading="lazy" decoding="async"></figure>
 <p>Feel Your City is an open-world action game for Android phones. You get one big city to explore on foot, by car, by boat and from the air, with a sea, a cruise ship, a safari park, a dinosaur park and a wild frozen north.</p>
 <p>The city is fictional. The street layout is built from open map data, but every name, shop, company and person in the game is made up, and the game is made for players all over the world.</p>
 <h2>Who makes it</h2><p>Feel Your City is made by <b>Neetu Singh Rajput</b>, an independent developer. It is a small project with no big studio behind it, so every message from players is read. Write to <a href="mailto:caneeturajput@gmail.com">caneeturajput@gmail.com</a>.</p>
@@ -50,5 +51,11 @@
 </div>
 <div class="legal">© 2026 Feel Your City · made by Neetu Singh Rajput · A fictional game: places, people, shops and events are made up. Google Play is a trademark of Google LLC.</div>
 </div></footer>
+<script>(function(){var e=document.querySelectorAll(".card,.place,.spot,.head,.box");if(!("IntersectionObserver"in window)){e.forEach(function(x){x.classList.add("on")});return}var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});e.forEach(function(x){x.classList.add("rv");o.observe(x)})})();</script>
+<script>(function(){var b=document.getElementById("snd");if(!b)return;var on=false,bed,t,A=function(n,v){var a=new Audio("/audio/"+n+".mp3");a.volume=v;return a};
+function roar(){if(!on)return;var s=A("step_giant_0",.8);s.play();setTimeout(function(){if(on)A(Math.random()<.5?"rex_roar_0":"rex_roar_2",.9).play()},450);t=setTimeout(roar,11000+Math.random()*9000)}
+b.addEventListener("click",function(){on=!on;b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound off":"Sound on";
+if(on){if(!bed){bed=A("city_traffic",.35);bed.loop=true}bed.play();roar()}else{if(bed)bed.pause();clearTimeout(t)}});
+document.querySelectorAll('a[href$="#dino-park"]').forEach(function(x){x.addEventListener("mouseenter",function(){if(on)A("rex_roar_2",.7).play()})})})();</script>
 </body>
 </html>

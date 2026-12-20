@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.className="js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How to earn coins · Feel Your City</title>
@@ -11,7 +12,7 @@
 <meta property="og:site_name" content="Feel Your City">
 <meta property="og:title" content="How to earn coins · Feel Your City">
 <meta property="og:description" content="Ways to earn coins in Feel Your City: missions, races, jobs and rewards.">
-<meta property="og:image" content="https://feelyourcity.in/img/shots/mission.jpg">
+<meta property="og:image" content="https://feelyourcity.in/img/shots/mission-drive.jpg">
 <meta property="og:url" content="https://feelyourcity.in/earn-money-guide.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/fyc-32.png" sizes="32x32">
@@ -30,7 +31,7 @@
 <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/attractions.html">Attractions</a><a href="/features.html">Features</a><a href="/how-to-play.html">How to play</a><a href="/guides.html">Guides</a><a href="/whats-new.html">What's new</a><a href="/support.html">Support</a></nav>
 </div></header>
 <main id="main">
-<section class="page"><div class="wrap"><span class="kicker">Guide</span><h1>How to earn coins</h1><figure><img src="/img/shots/mission.webp" width="1280" height="576" alt="How to earn coins" loading="lazy" decoding="async"></figure>
+<section class="page"><div class="wrap"><span class="kicker">Guide</span><h1>How to earn coins</h1><figure><img src="/img/shots/mission-drive.webp" width="1280" height="720" alt="How to earn coins" loading="lazy" decoding="async"></figure>
 <ul><li><b>Story missions:</b> each job pays thousands of coins. Look for people with a job marker.</li>
 <li><b>Races:</b> beat the AI hypercars in Frostfern or rivals at sea.</li>
 <li><b>Stop the bad guys:</b> catch snatchers and stop stolen cars.</li>
@@ -50,5 +51,11 @@
 </div>
 <div class="legal">© 2026 Feel Your City · made by Neetu Singh Rajput · A fictional game: places, people, shops and events are made up. Google Play is a trademark of Google LLC.</div>
 </div></footer>
+<script>(function(){var e=document.querySelectorAll(".card,.place,.spot,.head,.box");if(!("IntersectionObserver"in window)){e.forEach(function(x){x.classList.add("on")});return}var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});e.forEach(function(x){x.classList.add("rv");o.observe(x)})})();</script>
+<script>(function(){var b=document.getElementById("snd");if(!b)return;var on=false,bed,t,A=function(n,v){var a=new Audio("/audio/"+n+".mp3");a.volume=v;return a};
+function roar(){if(!on)return;var s=A("step_giant_0",.8);s.play();setTimeout(function(){if(on)A(Math.random()<.5?"rex_roar_0":"rex_roar_2",.9).play()},450);t=setTimeout(roar,11000+Math.random()*9000)}
+b.addEventListener("click",function(){on=!on;b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound off":"Sound on";
+if(on){if(!bed){bed=A("city_traffic",.35);bed.loop=true}bed.play();roar()}else{if(bed)bed.pause();clearTimeout(t)}});
+document.querySelectorAll('a[href$="#dino-park"]').forEach(function(x){x.addEventListener("mouseenter",function(){if(on)A("rex_roar_2",.7).play()})})})();</script>
 </body>
 </html>

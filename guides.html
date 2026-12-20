@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.className="js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guides · Feel Your City</title>
@@ -30,7 +31,7 @@
 <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/attractions.html">Attractions</a><a href="/features.html">Features</a><a href="/how-to-play.html">How to play</a><a href="/guides.html" aria-current="page">Guides</a><a href="/whats-new.html">What's new</a><a href="/support.html">Support</a></nav>
 </div></header>
 <main id="main">
-<section class="page"><div class="wrap" style="max-width:var(--w)"><span class="kicker">Guides</span><h1>Guides</h1><p class="muted">Tips from the city streets.</p><div class="grid"><a class="card" href="/police-chase-guide.html"><img src="/img/shots/arrest-s.webp" width="640" height="288" alt="Police chases" loading="lazy" decoding="async"><div class="in"><h3>Police chases</h3><p>How wanted stars work, and how to escape.</p></div></a><a class="card" href="/earn-money-guide.html"><img src="/img/shots/mission-s.webp" width="640" height="288" alt="Earn coins" loading="lazy" decoding="async"><div class="in"><h3>Earn coins</h3><p>Missions, races and other ways to get rich.</p></div></a><a class="card" href="/crew-mates-guide.html"><img src="/img/shots/crew-s.webp" width="640" height="288" alt="Crew mates" loading="lazy" decoding="async"><div class="in"><h3>Crew mates</h3><p>Hire a crew and bodyguards, and make them follow you.</p></div></a><a class="card" href="/dinosaur-park-guide.html"><img src="/img/shots/titan-s.webp" width="640" height="288" alt="Dinosaur park" loading="lazy" decoding="async"><div class="in"><h3>Dinosaur park</h3><p>Open the gates, survive the Titan.</p></div></a><a class="card" href="/frostfern-guide.html"><img src="/img/shots/fjord-s.webp" width="640" height="288" alt="Frostfern Ranges" loading="lazy" decoding="async"><div class="in"><h3>Frostfern Ranges</h3><p>Unlock the wild north and find every spot.</p></div></a><a class="card" href="/attractions.html"><img src="/img/shots/ship-s.webp" width="640" height="288" alt="All attractions" loading="lazy" decoding="async"><div class="in"><h3>All attractions</h3><p>Every famous place in the city.</p></div></a></div></div></section>
+<section class="page"><div class="wrap" style="max-width:var(--w)"><span class="kicker">Guides</span><h1>Guides</h1><p class="muted">Tips from the city streets.</p><div class="grid"><a class="card" href="/police-chase-guide.html"><img src="/img/shots/arrest-s.webp" width="640" height="360" alt="Police chases" loading="lazy" decoding="async"><div class="in"><h3>Police chases</h3><p>How wanted stars work, and how to escape.</p></div></a><a class="card" href="/earn-money-guide.html"><img src="/img/shots/mission-drive-s.webp" width="640" height="360" alt="Earn coins" loading="lazy" decoding="async"><div class="in"><h3>Earn coins</h3><p>Missions, races and other ways to get rich.</p></div></a><a class="card" href="/crew-mates-guide.html"><img src="/img/shots/rival-s.webp" width="640" height="360" alt="Crew mates" loading="lazy" decoding="async"><div class="in"><h3>Crew mates</h3><p>Hire a crew and bodyguards, and make them follow you.</p></div></a><a class="card" href="/dinosaur-park-guide.html"><img src="/img/shots/titan-s.webp" width="640" height="360" alt="Dinosaur park" loading="lazy" decoding="async"><div class="in"><h3>Dinosaur park</h3><p>Open the gates, survive the Titan.</p></div></a><a class="card" href="/frostfern-guide.html"><img src="/img/shots/fjord-s.webp" width="640" height="360" alt="Frostfern Ranges" loading="lazy" decoding="async"><div class="in"><h3>Frostfern Ranges</h3><p>Unlock the wild north and find every spot.</p></div></a><a class="card" href="/attractions.html"><img src="/img/shots/ship-s.webp" width="640" height="360" alt="All attractions" loading="lazy" decoding="async"><div class="in"><h3>All attractions</h3><p>Every famous place in the city.</p></div></a></div></div></section>
 </main>
 <footer><div class="wrap">
 <div class="cols">
@@ -43,5 +44,11 @@
 </div>
 <div class="legal">© 2026 Feel Your City · made by Neetu Singh Rajput · A fictional game: places, people, shops and events are made up. Google Play is a trademark of Google LLC.</div>
 </div></footer>
+<script>(function(){var e=document.querySelectorAll(".card,.place,.spot,.head,.box");if(!("IntersectionObserver"in window)){e.forEach(function(x){x.classList.add("on")});return}var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});e.forEach(function(x){x.classList.add("rv");o.observe(x)})})();</script>
+<script>(function(){var b=document.getElementById("snd");if(!b)return;var on=false,bed,t,A=function(n,v){var a=new Audio("/audio/"+n+".mp3");a.volume=v;return a};
+function roar(){if(!on)return;var s=A("step_giant_0",.8);s.play();setTimeout(function(){if(on)A(Math.random()<.5?"rex_roar_0":"rex_roar_2",.9).play()},450);t=setTimeout(roar,11000+Math.random()*9000)}
+b.addEventListener("click",function(){on=!on;b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound off":"Sound on";
+if(on){if(!bed){bed=A("city_traffic",.35);bed.loop=true}bed.play();roar()}else{if(bed)bed.pause();clearTimeout(t)}});
+document.querySelectorAll('a[href$="#dino-park"]').forEach(function(x){x.addEventListener("mouseenter",function(){if(on)A("rex_roar_2",.7).play()})})})();</script>
 </body>
 </html>
