@@ -104,10 +104,10 @@ def hero_media():
     v = os.path.join(ROOT, 'img', 'video', 'hero.mp4')
     if os.path.exists(v):
         return '<video autoplay muted loop playsinline preload="auto" poster="/img/video/hero.jpg" aria-label="A T-rex chases a car through the city"><source src="/img/video/hero.mp4" type="video/mp4"></video>'
-    alts = ["The giant dinosaur stands over the road in front of a car", "The giant dinosaur walks between city buildings", "The giant dinosaur breaks through its wall"]
+    alts = [(2, "The giant dinosaur walks between city buildings"), (3, "The giant dinosaur breaks through its wall"), (1, "The giant dinosaur stands over the road in front of a car")]
     out = '<div class="slides">'
-    for i, a in enumerate(alts, 1):
-        lz = ' fetchpriority="high"' if i == 1 else ' loading="lazy"'
+    for n, (i, a) in enumerate(alts, 1):
+        lz = ' fetchpriority="high"' if n == 1 else ' loading="lazy"'
         out += f'<img src="/img/hero/hero-{i}.webp" srcset="/img/hero/hero-{i}-m.webp 960w, /img/hero/hero-{i}.webp 1920w" sizes="100vw" width="1920" height="1080" alt="{a}"{lz}>'
     return out + '</div>'
 
