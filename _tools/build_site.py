@@ -28,7 +28,9 @@ def img(name, alt, cls="", big=False, eager=False):
     w, h = (1280, 720) if big else (640, 360)
     lz = "" if eager else ' loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img src="{f}" width="{w}" height="{h}" alt="{html.escape(alt)}"{c}{lz}>'
+    sz = '100vw' if big else '(max-width:700px) 100vw, 50vw'
+    ss = f' srcset="/img/shots/{name}-s.webp 640w, /img/shots/{name}.webp 1600w" sizes="{sz}"'
+    return f'<img src="{f}"{ss} width="{w}" height="{h}" alt="{html.escape(alt)}"{c}{lz}>'
 
 def page(fname, title, desc, body, og="hero", noindex=False, redirect=None):
     cur = fname
@@ -195,7 +197,7 @@ spots = [
   ["Drive anything on the road: supercars, muscle cars, taxis, buses, fire trucks", "Police that chase, block roads and arrest", "Street life: shops, crowds, snatchers and rival crews", "Helipads and locked cars to unlock"], "You start here. Tap the menu and pick <b>City</b> on the place screen any time."),
  ("coast", "Sunset Beach & the pier", ["beach", "coast-pier", "coast-village"], "A long sandy coast on the west side of the city with a wooden pier, umbrellas, a lifeguard tower, a beach village and people playing football.",
   ["Swim and dive (watch your air bar)", "Football on the sand", "Boats at the pier", "SOS rescue: a helicopter lifts you out of the sea"], "Drive west to the Coast Road, or pick <b>Beach</b> on the place screen."),
- ("ocean", "The Open Ocean", ["cove", "boat-race", "frost-cruise"], "Deep blue water with islands, real waves and sea life: fish schools, turtles, leaping dolphins and a shark in the deep.",
+ ("ocean", "The Open Ocean", ["ocean", "boat-race", "sea"], "Deep blue water with islands, real waves and sea life: fish schools, turtles, leaping dolphins and a shark in the deep.",
   ["Yachts, speedboats and sailboats with wave physics and jumps", "Boat races against rivals", "Dolphins, turtles and fish", "A shark in deep water: punch free or swim fast"], "Take a boat from the pier, or fly out by helicopter."),
  ("cruise-ship", "The Cruise Ship", ["ship-stage", "ship-pool", "ship-slides"], "A huge cruise ship anchored off the coast. Climb aboard and explore every deck.",
   ["Pool with a glass dome and water slides", "Pub with drinks and a barman", "Dance floor and party deck", "Badminton and billiards", "Helipad on deck, guards on duty"], "Swim or boat out to the ladders, land on the helipad, or pick <b>Cruise ship</b> on the place screen."),
@@ -205,7 +207,7 @@ spots = [
   ["OPEN GATE and OPEN TITAN GATE buttons, pressed by you", "The Titan breaks out, brings buildings down and eats cars", "Raptors hunt in packs; sleep darts stop them", "Hide from the T-rex, fight back from a helicopter"], "Follow the dino sign on the minimap. Read the <a href=\"/dinosaur-park-guide.html\">dinosaur park guide</a>."),
  ("jungle", "Jungle & Mountains", ["jungle", "mountains"], "Green jungle trails and rocky hills between the city and the sea, with viewpoints over the coast.",
   ["Off-road driving on dirt trails", "Wild plants and trees you can hide behind", "Hilltop views of the ocean"], "Drive out of the city towards the coast, or pick <b>Jungle</b> on the place screen."),
- ("frostfern", "Frostfern Ranges", ["fjord", "waterfall", "skywire"], "A wild northern land across the great Skywire Bridge: deep fjords, tall waterfalls, a glacier lake, golden beaches and mountain passes.",
+ ("frostfern", "Frostfern Ranges", ["fjord", "cove", "skywire"], "A wild northern land across the great Skywire Bridge: deep fjords, tall waterfalls, a glacier lake, golden beaches and mountain passes.",
   ["Skywire Bridge, a 424 m suspension bridge", "Whitecap Pass hairpin road up to Icemere Lake", "Amber Cove beach and Mistveil Sound", "Street races against four AI hypercars", "Penguins, sheep, elk, wolves at the camps, rockfalls"], "Locked at first: watch one short ad (your choice) to open it for 12 hours. Read the <a href=\"/frostfern-guide.html\">Frostfern guide</a>."),
  ("sky", "The Sky", ["jet", "heli-sea", "heli-rockets"], "The whole map is open from the air.",
   ["Fighter jets at over 1,000 km/h", "Helicopters from helipads, or call one to you", "Skydiving with a parachute", "Hot-air balloons you can jump from"], "Find a helipad, or use the helicopter button on the top bar."),
@@ -228,7 +230,7 @@ fdet = [
  ("jets", "Fighter jets", ["jet", "heli-city"], "Two fictional fighter jets. Climb above the clouds, break 1,000 km/h and fire rockets.", ["UP and LAND buttons", "20 rockets per flight", "Cockpit and chase cameras"]),
  ("skydiving", "Skydiving", ["heli-city", "sea"], "Jump from a helicopter or a hot-air balloon. Free-fall, then the parachute opens and you glide to the ground or into the sea.", ["Steer while you glide", "Land on roofs, roads or water"]),
  ("helicopters", "Helicopters", ["heli-sea", "heli-rockets"], "Helipads across the map, police and army choppers in the sky, and a button that calls a helicopter to you.", ["Rockets against chasing choppers", "Land on water, on the ship's helipad or on the street", "SOS rescue with a rope"]),
- ("boats", "Boats", ["boat-race", "cove"], "Yachts, speedboats and sailboats float on real waves, jump over swell and slam down.", ["Speedometer and spray", "Boat races and rivals at sea", "Step out onto the pier, the beach or into the water"]),
+ ("boats", "Boats", ["boat-race", "frost-cruise"], "Yachts, speedboats and sailboats float on real waves, jump over swell and slam down.", ["Speedometer and spray", "Boat races and rivals at sea", "Step out onto the pier, the beach or into the water"]),
  ("crew", "AI crew mates and bodyguards", ["rival", "zoo-friends"], "Hire a crew. They follow you, get in your car, fight when you fight and swim after you. Tell them to STAY or COME.", ["Bodyguards who protect you", "Crew mates who join street fights", "Rival crews who steal cars and pick fights"]),
  ("damage", "Breakable cars and streets", ["crash", "dented"], "Cars dent where they hit, catch fire, flip and explode. Street lamps, benches, hydrants, bins and rails break when you drive through them.", ["Damage meter on the dashboard", "Repair with the mechanic", "Nothing is a ghost wall: if it looks solid, it is solid"]),
  ("paint", "Paint shop and car wash", ["paint", "dented"], "Drive into the paint shop for a new colour, then wash your car by hand with the hose until it shines.", ["Choose a colour", "Hand wash with a progress bar"]),
