@@ -1,8 +1,4 @@
-A fictional game. Real streets and area names are used only as the map; shops and companies get made-up names; places of worship are not part of the game, and hospitals and schools cannot be damaged. Any likeness to real events or people is coincidence.
-
-Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) — openstreetmap.org/copyright
-
-Terrain heights: produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.
+A fictional game set in a fictional city. Every street, district, shop and company is made up; places of worship are not part of the game, and hospitals and schools cannot be damaged. Any likeness to real places, events or people is coincidence.
 
 Game engine: Unity. Unity is a trademark of Unity Technologies; this game is not endorsed by it.
 
@@ -16,7 +12,7 @@ Fonts: Baloo 2 and others (SIL Open Font License)
 
 Shop, company and building names are fictional parodies. Any resemblance to real businesses is coincidental.
 
-Feel Your City is not endorsed by OpenStreetMap, Copernicus, the European Union, ESA or any vehicle or aircraft manufacturer.
+Feel Your City is not endorsed by any vehicle or aircraft manufacturer.
 Emoji pictures on the buttons: Noto Emoji by Google (github.com/googlefonts/noto-emoji), Apache License 2.0.
 
 Street voices: made with Piper (open source, offline). Voices: joe (CC0), kristin, john, norman, bryce (LibriVox, public domain);
